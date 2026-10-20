@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R101RouteImport } from './routes/101'
+import { Route as ReferralsRouteImport } from './routes/referrals'
 import { Route as ServersRouteImport } from './routes/servers'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const R101Route = R101RouteImport.update({
   path: '/101',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReferralsRoute = ReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServersRoute = ServersRouteImport.update({
   id: '/servers',
   path: '/servers',
@@ -32,30 +38,34 @@ const ServersRoute = ServersRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/101': typeof R101Route
+  '/referrals': typeof ReferralsRoute
   '/servers': typeof ServersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/101': typeof R101Route
+  '/referrals': typeof ReferralsRoute
   '/servers': typeof ServersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/101': typeof R101Route
+  '/referrals': typeof ReferralsRoute
   '/servers': typeof ServersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/101' | '/servers'
+  fullPaths: '/' | '/101' | '/referrals' | '/servers'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/101' | '/servers'
-  id: '__root__' | '/' | '/101' | '/servers'
+  to: '/' | '/101' | '/referrals' | '/servers'
+  id: '__root__' | '/' | '/101' | '/referrals' | '/servers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R101Route: typeof R101Route
+  ReferralsRoute: typeof ReferralsRoute
   ServersRoute: typeof ServersRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R101RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/referrals': {
+      id: '/referrals'
+      path: '/referrals'
+      fullPath: '/referrals'
+      preLoaderRoute: typeof ReferralsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servers': {
       id: '/servers'
       path: '/servers'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R101Route: R101Route,
+  ReferralsRoute: ReferralsRoute,
   ServersRoute: ServersRoute,
 }
 export const routeTree = rootRouteImport
