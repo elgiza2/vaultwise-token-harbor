@@ -1,15 +1,13 @@
-import { Pickaxe, Gamepad2, CircleCheckBig, Gem, Wallet } from "lucide-react";
+import { Gift, Users, Gem } from "lucide-react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { to: "/", icon: Pickaxe, label: "Mine" },
-  { to: "/ai", icon: Gamepad2, label: "Games" },
-  { to: "/tasks", icon: CircleCheckBig, label: "Tasks" },
+  { to: "/", icon: Gift, label: "Airdrop" },
+  { to: "/referrals", icon: Users, label: "Invite" },
   { to: "/servers", icon: Gem, label: "NFT" },
-  { to: "/wallet", icon: Wallet, label: "Wallet" },
-];
+] as const;
 
 const BottomNav = () => {
   const location = useLocation();
