@@ -29,7 +29,6 @@ interface UserData {
   isMining: boolean;
   miningEndTime: number | null;
   referralCode: string;
-  referredBy: string | null;
   level: number;
 }
 
@@ -60,7 +59,6 @@ const defaultUser: UserData = {
   isMining: false,
   miningEndTime: null,
   referralCode: "",
-  referredBy: null,
   level: 1,
 };
 
@@ -216,7 +214,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         rewardBalance: dbReward,
         rewardExpiresAt: dbRewardExpires,
         referralCode: freshProfile?.referral_code || profile.referral_code || "",
-        referredBy: freshProfile?.referred_by ?? profile.referred_by ?? null,
         isMining: miningState.isMining,
         miningEndTime: miningState.endsAt ? new Date(miningState.endsAt).getTime() : null,
       }));
